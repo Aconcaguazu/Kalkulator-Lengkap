@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimas MathLab Studio - Kalkulator & Komputasi Matematika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col lg:flex-row">
+
+    <aside class="w-full lg:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 p-5 flex flex-col justify-between shrink-0">
+        <div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-indigo-600/30">
+                    ∑
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-white leading-tight">DIMAS MATHLAB</h1>
+                    <p class="text-xs text-slate-400">Hitung Komputasi Super Lengkap</p>
+                </div>
+            </div>
+
+            <div class="mb-5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                <label for="pilihanMenu" class="block text-xs font-semibold text-slate-400 mb-2">Pilihan Anda (1 - 7) :</label>
+                <div class="flex gap-2">
+                    <input type="number" id="pilihanMenu" min="1" max="7" placeholder="1 - 7" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    <button type="button" id="btnPilihMenu" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-all">
+                        Pilih
+                    </button>
+                </div>
+                <p id="errorMenu" class="text-rose-400 text-[11px] mt-1.5 min-h-[14px]"></p>
+            </div>
+
+            <nav class="space-y-1.5" id="sidebarNav">
+                <button type="button" data-menu="1" class="nav-btn active w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">1</span>
+                    <span>Kalkulator Lanjutan</span>
+                </button>
+                <button type="button" data-menu="2" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">2</span>
+                    <span>Luas Bangun Datar</span>
+                </button>
+                <button type="button" data-menu="3" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">3</span>
+                    <span>Perhitungan Deret</span>
+                </button>
+                <button type="button" data-menu="4" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">4</span>
+                    <span>Sistem Persamaan</span>
+                </button>
+                <button type="button" data-menu="5" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">5</span>
+                    <span>Sistem Pertidaksamaan</span>
+                </button>
+                <button type="button" data-menu="6" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">6</span>
+                    <span>Kalkulator Matriks</span>
+                </button>
+                <button type="button" data-menu="7" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all">
+                    <span class="num-badge w-6 h-6 rounded-md bg-slate-800 text-xs font-bold flex items-center justify-center">7</span>
+                    <span>Mode Sempoa (Soroban)</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="hidden lg:block pt-4 mt-6 border-t border-slate-800 text-xs text-slate-500">
+            Pilih menu melalui daftar atau ketik angka 1–7 pada kolom pilihan.
+        </div>
+    </aside>
+
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto max-w-5xl mx-auto w-full">
+
+        <section id="modul-1" class="modul-panel">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[1] Kalkulator Bilangan Lanjutan</h2>
+                <p class="text-sm text-slate-400">Operasi dasar, desimal, pecahan, persen, akar pangkat, faktorial, modulo, hingga operasi himpunan.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6" id="tabsKalkulator">
+                <button type="button" data-sub="calc-dasar" class="sub-tab active px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300">Dasar, Desimal, Persen & Pangkat</button>
+                <button type="button" data-sub="calc-pecahan" class="sub-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300">Bilangan Pecahan</button>
+                <button type="button" data-sub="calc-himpunan" class="sub-tab px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300">Bilangan Himpunan</button>
+            </div>
+
+            <div id="calc-dasar" class="sub-panel bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Nilai A (Bilangan / Desimal)</label>
+                        <input type="number" step="any" id="calcA" placeholder="Contoh: 12.5" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Operasi</label>
+                        <select id="calcOp" class="input-field">
+                            <option value="+">Penjumlahan (A + B)</option>
+                            <option value="-">Pengurangan (A - B)</option>
+                            <option value="*">Perkalian (A × B)</option>
+                            <option value="/">Pembagian (A ÷ B)</option>
+                            <option value="mod">Sisa Bagi / Modulo (A mod B)</option>
+                            <option value="pow">Pangkat (A ^ B)</option>
+                            <option value="root">Akar Pangkat-B dari A (ᴮ√A)</option>
+                            <option value="sqrt">Akar Kuadrat (√A)</option>
+                            <option value="percent">Persentase (A% dari B)</option>
+                            <option value="fact">Faktorial (A!)</option>
+                            <option value="log">Logaritma Basis B (log_B(A))</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Nilai B (Opsional u/ √A & A!)</label>
+                        <input type="number" step="any" id="calcB" placeholder="Contoh: 4" class="input-field">
+                    </div>
+                </div>
+                <button type="button" id="btnHitungCalcDasar" class="btn-primary">Hitung Nilai</button>
+                <div id="resCalcDasar" class="result-box hidden"></div>
+            </div>
+
+            <div id="calc-pecahan" class="sub-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center mb-5">
+                    <div class="md:col-span-2 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <span class="block text-xs text-slate-400 mb-2 text-center">Pecahan Pertama</span>
+                        <input type="number" id="pecNum1" placeholder="Pembilang" class="input-field text-center mb-2">
+                        <div class="h-0.5 bg-slate-700 my-2"></div>
+                        <input type="number" id="pecDen1" placeholder="Penyebut" class="input-field text-center">
+                    </div>
+                    <div class="flex justify-center">
+                        <select id="pecOp" class="input-field text-center font-bold text-lg max-w-[100px]">
+                            <option value="+">+</option>
+                            <option value="-">-</option>
+                            <option value="*">×</option>
+                            <option value="/">÷</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <span class="block text-xs text-slate-400 mb-2 text-center">Pecahan Kedua</span>
+                        <input type="number" id="pecNum2" placeholder="Pembilang" class="input-field text-center mb-2">
+                        <div class="h-0.5 bg-slate-700 my-2"></div>
+                        <input type="number" id="pecDen2" placeholder="Penyebut" class="input-field text-center">
+                    </div>
+                </div>
+                <button type="button" id="btnHitungPecahan" class="btn-primary">Hitung & Sederhanakan Pecahan</button>
+                <div id="resCalcPecahan" class="result-box hidden"></div>
+            </div>
+
+            <div id="calc-himpunan" class="sub-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Himpunan A (pisahkan dengan koma)</label>
+                        <input type="text" id="setA" placeholder="Contoh: 1, 2, 3, 4, 5" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Himpunan B (pisahkan dengan koma)</label>
+                        <input type="text" id="setB" placeholder="Contoh: 4, 5, 6, 7, 8" class="input-field">
+                    </div>
+                </div>
+                <button type="button" id="btnHitungHimpunan" class="btn-primary">Analisis Himpunan (∪, ∩, −, Δ)</button>
+                <div id="resCalcHimpunan" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-2" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[2] Menghitung Luas Bangun Datar</h2>
+                <p class="text-sm text-slate-400">Pilih bentuk geometri untuk menampilkan parameter ukuran dan perhitungan luasnya.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="mb-5">
+                    <label for="pilihBangun" class="block text-xs font-medium text-slate-400 mb-2">Pilih Bangun Datar</label>
+                    <select id="pilihBangun" class="input-field">
+                        <option value="persegi">1. Persegi</option>
+                        <option value="persegi_panjang">2. Persegi Panjang</option>
+                        <option value="segitiga">3. Segitiga</option>
+                        <option value="lingkaran">4. Lingkaran</option>
+                        <option value="trapesium">5. Trapesium</option>
+                        <option value="jajargenjang">6. Jajargenjang</option>
+                        <option value="belahketupat">7. Belah Ketupat</option>
+                        <option value="layang_layang">8. Layang-Layang</option>
+                        <option value="oval">9. Oval (Elips)</option>
+                    </select>
+                </div>
+
+                <div id="formBangunDinamis" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5"></div>
+
+                <button type="button" id="btnHitungBangun" class="btn-primary">Hitung Luas Bangun Datar</button>
+                <div id="resBangun" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-3" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[3] Menghitung Deret Bilangan</h2>
+                <p class="text-sm text-slate-400">Mendukung deret angka berurutan, deret aritmatika (beda tetap), dan deret geometri (rasio tetap).</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="mb-4">
+                    <label for="jenisDeretUtama" class="block text-xs font-medium text-slate-400 mb-1.5">Jenis Deret</label>
+                    <select id="jenisDeretUtama" class="input-field">
+                        <option value="angka">Deret Angka (Semua / Genap / Ganjil)</option>
+                        <option value="aritmatika">Deret Aritmatika (Un & Sn)</option>
+                        <option value="geometri">Deret Geometri (Un & Sn)</option>
+                    </select>
+                </div>
+
+                <div id="formDeretDinamis" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5"></div>
+
+                <button type="button" id="btnHitungDeret" class="btn-primary">Hitung & Tampilkan Deret</button>
+                <div id="resDeret" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-4" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[4] Sistem Persamaan Linear (SPL)</h2>
+                <p class="text-sm text-slate-400">Penyelesaian sistem persamaan 2 hingga 5 variabel menggunakan metode Eliminasi Gauss-Jordan.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <div>
+                        <label for="jumlahVarPersamaan" class="block text-xs font-medium text-slate-400 mb-1.5">Jumlah Variabel</label>
+                        <select id="jumlahVarPersamaan" class="input-field w-48">
+                            <option value="2">2 Variabel (x, y)</option>
+                            <option value="3">3 Variabel (x, y, z)</option>
+                            <option value="4">4 Variabel (x₁..x₄)</option>
+                            <option value="5">5 Variabel (x₁..x₅)</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btnContohPersamaan" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
+                        Isi Contoh Soal
+                    </button>
+                </div>
+
+                <div id="gridPersamaan" class="space-y-3 overflow-x-auto pb-2 mb-5"></div>
+
+                <button type="button" id="btnHitungPersamaan" class="btn-primary">Cari Nilai Variabel</button>
+                <div id="resPersamaan" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-5" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[5] Sistem Pertidaksamaan Linear</h2>
+                <p class="text-sm text-slate-400">Analisis batas himpunan penyelesaian, titik ekstrem, dan uji titik pada pertidaksamaan 2 hingga 5 variabel.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <div>
+                        <label for="jumlahVarPertidaksamaan" class="block text-xs font-medium text-slate-400 mb-1.5">Jumlah Variabel</label>
+                        <select id="jumlahVarPertidaksamaan" class="input-field w-48">
+                            <option value="2">2 Variabel (x, y)</option>
+                            <option value="3">3 Variabel (x, y, z)</option>
+                            <option value="4">4 Variabel (x₁..x₄)</option>
+                            <option value="5">5 Variabel (x₁..x₅)</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btnContohPertidaksamaan" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
+                        Isi Contoh Pertidaksamaan
+                    </button>
+                </div>
+
+                <div id="gridPertidaksamaan" class="space-y-3 overflow-x-auto pb-2 mb-5"></div>
+
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-5">
+                    <span class="block text-xs font-semibold text-indigo-400 mb-2.5">Uji Titik Koordinat (Opsional)</span>
+                    <div id="gridUjiTitik" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+                </div>
+
+                <button type="button" id="btnHitungPertidaksamaan" class="btn-primary">Evaluasi Sistem Pertidaksamaan</button>
+                <div id="resPertidaksamaan" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-6" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[6] Kalkulator Matriks (2×2 hingga 5×5)</h2>
+                <p class="text-sm text-slate-400">Operasi dasar matriks (A+B, A-B, A×B), Transpose, Determinan, dan Invers Matriks.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="ordoMatriks" class="block text-xs font-medium text-slate-400 mb-1.5">Ordo Matriks</label>
+                        <select id="ordoMatriks" class="input-field">
+                            <option value="2">2 × 2</option>
+                            <option value="3" selected>3 × 3</option>
+                            <option value="4">4 × 4</option>
+                            <option value="5">5 × 5</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="operasiMatriks" class="block text-xs font-medium text-slate-400 mb-1.5">Operasi Matriks</label>
+                        <select id="operasiMatriks" class="input-field">
+                            <option value="add">Penjumlahan (A + B)</option>
+                            <option value="sub">Pengurangan (A - B)</option>
+                            <option value="mul">Perkalian (A × B)</option>
+                            <option value="transA">Transpose Matriks A (Aᵀ)</option>
+                            <option value="detA">Determinan Matriks A |A|</option>
+                            <option value="invA">Invers Matriks A (A⁻¹)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-5">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-indigo-400">Matriks A</span>
+                            <button type="button" id="btnRandomMatA" class="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Acak Nilai</button>
+                        </div>
+                        <div id="containerMatriksA" class="inline-grid gap-2"></div>
+                    </div>
+
+                    <div id="wrapperMatriksB" class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-emerald-400">Matriks B</span>
+                            <button type="button" id="btnRandomMatB" class="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Acak Nilai</button>
+                        </div>
+                        <div id="containerMatriksB" class="inline-grid gap-2"></div>
+                    </div>
+                </div>
+
+                <button type="button" id="btnHitungMatriks" class="btn-primary">Hitung Matriks</button>
+                <div id="resMatriks" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <section id="modul-7" class="modul-panel hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white">[7] Mode Sempoa Interaktif (Soroban Jepang)</h2>
+                <p class="text-sm text-slate-400">Klik manik atas (bernilai 5) dan manik bawah (masing-masing bernilai 1) atau ketik angka langsung untuk mensimulasikan posisi manik.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 p-4 rounded-xl bg-slate-950 border border-slate-800">
+                    <div>
+                        <span class="block text-xs text-slate-400">Nilai Terbaca pada Sempoa:</span>
+                        <div id="nilaiSempoaDisplay" class="text-3xl font-extrabold text-amber-400 tracking-wider mt-0.5">0</div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="number" id="inputSetSempoa" min="0" max="999999999" placeholder="Set angka..." class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white w-36 focus:outline-none focus:border-amber-500">
+                        <button type="button" id="btnSetSempoa" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition-all">Terapkan</button>
+                        <button type="button" id="btnResetSempoa" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-all">Nolkan</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto pb-2">
+                    <div id="papanSempoa" class="soroban-frame min-w-[640px] mx-auto"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
